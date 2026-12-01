@@ -3,6 +3,8 @@ title = "论文"
 
 [[items]]
 title = "CaveBench: Benchmarking Abductive Physical Reasoning from Internal Observations"
+image = "/papers/cavebench.webp"
+image_alt = "CaveBench 五个物理领域的装置示意图及其内部观测。"
 authors = ["Guanxin Lin*", "Chen Yang*", "Shenxiang Zeng", "Honghui Zhu", "Xin Li", "Wenbo Deng", "Jiansheng Fan", "Chen Wang†"]
 highlighted_author = "Shenxiang Zeng"
 venue = "arXiv, 2026"
@@ -13,6 +15,8 @@ link = "https://pier-lab.github.io/CaveBench/"
 
 [[items]]
 title = "Asking the World: Generalist Physical Reasoning through Agentic World Modeling and Probing"
+image = "/papers/asking-the-world.webp"
+image_alt = "根据刚体、流体和布料的视频构建可执行世界。"
 authors = ["Shenxiang Zeng*", "Chen Yang*", "Peiyao Chen", "Guohui Zhang", "Jiansheng Fan†", "Chen Wang†"]
 highlighted_author = "Shenxiang Zeng*"
 venue = "arXiv, 2026"
@@ -23,6 +27,8 @@ link = "https://asking-the-world.github.io/"
 
 [[items]]
 title = "PhysMind: From Video to Executable Worlds for Training-Free Physical Reasoning"
+image = "/papers/physmind.webp"
+image_alt = "对比视频中实际观测到的碰撞与移除球体后的模拟轨迹。"
 authors = ["Chen Yang*", "Shenxiang Zeng*", "Haoyang Zhao", "Zhouyuan Xu", "Youquan He", "Haoyu Li", "Mingyi Deng", "Jiansheng Fan", "Chen Wang†"]
 highlighted_author = "Shenxiang Zeng*"
 venue = "AAAI 2027"

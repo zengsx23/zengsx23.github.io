@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import { CardPageConfig } from '@/types/page';
 import { getMessages } from '@/lib/i18n/messages';
@@ -51,7 +52,7 @@ export default function CardPage({ config, embedded = false, locale = 'en' }: { 
 
             <div className={`grid ${embedded ? "gap-4" : "gap-6"}`}>
                 {config.items.map((item, index) => {
-                    const cardContent = (
+                    const cardText = (
                         <>
                             {item.link && (
                                 <span className="absolute right-3 top-3 translate-y-1 rounded-full bg-primary px-2.5 py-1 text-[0.7rem] font-medium text-background opacity-0 shadow-sm transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
@@ -121,6 +122,14 @@ export default function CardPage({ config, embedded = false, locale = 'en' }: { 
                             )}
                         </>
                     );
+                    const cardContent = item.image ? (
+                        <div className="grid gap-4 sm:grid-cols-[minmax(0,30%)_minmax(0,1fr)] sm:items-center sm:gap-5">
+                            <div className="relative mx-auto aspect-[2.2] w-full max-w-96">
+                                <Image src={item.image} alt={item.image_alt ?? ''} fill className="object-contain" sizes="(max-width: 639px) 90vw, 300px" />
+                            </div>
+                            <div className="min-w-0">{cardText}</div>
+                        </div>
+                    ) : cardText;
                     const cardClassName = `group relative block bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 transition-all duration-200`;
                     const passiveHoverClassName = config.hoverable
                         ? 'hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-lg'
