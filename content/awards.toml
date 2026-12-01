@@ -5,10 +5,12 @@ hoverable = true
 [[items]]
 title = "Beijing Municipal “Sanhao Student”"
 subtitle = "Top 2% at Tsinghua University"
+date = "2026"
 
 [[items]]
 title = "Mao Yisheng Science and Technology Award — Engineering Education Student Award"
 subtitle = "One of nine recipients nationwide"
+date = "2026"
 
 [[items]]
 title = "Lu Qian Scholarship and Teaching Excellence Fund"
