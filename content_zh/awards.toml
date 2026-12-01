@@ -3,6 +3,14 @@ title = "主要荣誉"
 hoverable = true
 
 [[items]]
+title = "北京市三好学生"
+subtitle = "清华大学 Top 2%"
+
+[[items]]
+title = "茅以升科学技术奖—工程教育学生奖"
+subtitle = "全国 9 人"
+
+[[items]]
 title = "清华大学卢谦励学励教基金"
 subtitle = "清华大学"
 date = "2026"
