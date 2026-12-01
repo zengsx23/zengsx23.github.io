@@ -1,15 +1,15 @@
 [[news]]
 date = "2026-12"
-content = "PhysMind has been accepted to AAAI 2027!"
+content = "PhysMind has been accepted to **AAAI 2027**!"
 
 [[news]]
 date = "2026-11"
-content = "We released CaveBench, a benchmark that tests whether models can infer external actions from observations inside a physical apparatus."
+content = "We released **CaveBench**, a benchmark for abductive physical reasoning from internal observations. [[arXiv]](https://arxiv.org/abs/2611.32251) [[Code]](https://github.com/PIER-Lab/CaveBench)"
 
 [[news]]
-date = "2026-10"
-content = "We released Asking the World (ATW), a generalist agent for physical reasoning through agentic world modeling and probing."
+date = "2026-09"
+content = "We released **Asking the World**, a framework for physical reasoning through world modeling and probing. [[arXiv]](https://arxiv.org/abs/2609.39135) [[Code]](https://github.com/PIER-Lab/Asking-the-World)"
 
 [[news]]
 date = "2026-08"
-content = "We released PhysMind, with the paper, code, and project website now publicly available."
+content = "We released **PhysMind**, a framework for training-free physical reasoning from video. [[arXiv]](https://arxiv.org/abs/2608.04575) [[Code]](https://github.com/PIER-Lab/PhysMind)"

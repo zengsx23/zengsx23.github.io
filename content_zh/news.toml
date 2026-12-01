@@ -1,15 +1,15 @@
 [[news]]
 date = "2026-12"
-content = "PhysMind 被 AAAI 2027 接收！"
+content = "PhysMind 被 **AAAI 2027** 接收！"
 
 [[news]]
 date = "2026-11"
-content = "我们发布了 CaveBench，用于评测模型能否根据物理装置内部的观测推断外部操作。"
+content = "发布 **CaveBench**，用于评测基于内部观测的溯因物理推理。 [[arXiv]](https://arxiv.org/abs/2611.32251) [[Code]](https://github.com/PIER-Lab/CaveBench)"
 
 [[news]]
-date = "2026-10"
-content = "我们发布了 Asking the World（ATW），一个通过自主世界建模与探查实现物理推理的通用智能体。"
+date = "2026-09"
+content = "发布 **Asking the World**，通过世界建模与主动探测开展物理推理。 [[arXiv]](https://arxiv.org/abs/2609.39135) [[Code]](https://github.com/PIER-Lab/Asking-the-World)"
 
 [[news]]
 date = "2026-08"
-content = "我们发布了 PhysMind，论文、代码及项目网站现已公开。"
+content = "发布 **PhysMind**，通过从视频构建可执行世界，实现无需训练的物理推理。 [[arXiv]](https://arxiv.org/abs/2608.04575) [[Code]](https://github.com/PIER-Lab/PhysMind)"
