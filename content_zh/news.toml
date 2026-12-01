@@ -1,4 +1,12 @@
 [[news]]
+date = "2026-12"
+content = "PhysMind 被 AAAI 2027 接收！"
+
+[[news]]
+date = "2026-11"
+content = "我们发布了 CaveBench，用于评测模型能否根据物理装置内部的观测推断外部操作。"
+
+[[news]]
 date = "2026-10"
 content = "我们发布了 Asking the World（ATW），一个通过自主世界建模与探查实现物理推理的通用智能体。"
 

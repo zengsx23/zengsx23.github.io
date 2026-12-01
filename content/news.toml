@@ -1,4 +1,12 @@
 [[news]]
+date = "2026-12"
+content = "PhysMind has been accepted to AAAI 2027!"
+
+[[news]]
+date = "2026-11"
+content = "We released CaveBench, a benchmark that tests whether models can infer external actions from observations inside a physical apparatus."
+
+[[news]]
 date = "2026-10"
 content = "We released Asking the World (ATW), a generalist agent for physical reasoning through agentic world modeling and probing."
 
