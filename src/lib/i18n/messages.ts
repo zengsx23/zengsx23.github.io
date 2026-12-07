@@ -53,7 +53,6 @@ export interface LocaleMessages {
   };
   footer: {
     lastUpdated: string;
-    builtWithPrism: string;
     scanToVisit: string;
     downloadQrCode: string;
   };
@@ -114,7 +113,6 @@ const en: LocaleMessages = {
   },
   footer: {
     lastUpdated: 'Last updated',
-    builtWithPrism: 'Built with PRISM',
     scanToVisit: 'Scan to visit the website',
     downloadQrCode: 'Download QR code',
   },
@@ -175,7 +173,6 @@ const zh: LocaleMessages = {
   },
   footer: {
     lastUpdated: '最近更新',
-    builtWithPrism: '由 PRISM 构建',
     scanToVisit: '扫一扫访问主页',
     downloadQrCode: '下载二维码',
   },
