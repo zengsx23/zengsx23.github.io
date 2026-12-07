@@ -360,16 +360,51 @@ a.publication-figure:hover { border-color: var(--accent); }
   .section-menu a { padding: .35rem 0; margin: 0; border: 0; border-bottom: 2px solid transparent; }
 }
 @media (max-width: 600px) {
-  .profile-header { display: block; }
-  .profile-aside { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.15rem; }
-  .profile-portrait { width: 6.5rem; }
-  .profile-controls { margin: 0; }
-  .profile-links { column-gap: .85rem; }
-  .profile-main h1 { font-size: 2.6rem; }
-  .academic-section > h2 { font-size: 1.7rem; }
-  .news-list li { grid-template-columns: 4.25rem minmax(0, 1fr); gap: .4rem; }
-  .publication:has(.publication-figure), .funded-project { grid-template-columns: 1fr; gap: .65rem; }
-  .publication-figure { aspect-ratio: 2.5; }
+  .academic-home { padding: 1.4rem clamp(1rem, 5vw, 1.65rem) 2.75rem; }
+  .profile-header {
+    grid-template-columns: minmax(0, 1fr) 6.25rem;
+    grid-template-areas: "identity portrait" "identity controls" "contacts contacts" "bio bio";
+    gap: .55rem 1rem;
+    padding-bottom: 1.25rem;
+  }
+  .profile-aside, .profile-main { display: contents; }
+  .profile-identity { grid-area: identity; align-self: center; }
+  .profile-portrait { grid-area: portrait; justify-self: end; width: 5.75rem; border-radius: .5rem; }
+  .profile-controls { grid-area: controls; justify-content: end; gap: .25rem; margin: 0; }
+  .profile-controls > a { padding-inline: .45rem; white-space: nowrap; flex-shrink: 0; }
+  .profile-main h1 { font-size: clamp(2rem, 8.7vw, 2.7rem); line-height: 1; }
+  .profile-main h1 span { display: block; margin-top: .4rem; font-size: .95rem; }
+  .profile-affiliation { margin-top: .6rem; font-size: .91rem; }
+  .profile-degree { margin-top: .15rem; font-size: .8rem; }
+  .profile-links {
+    grid-area: contacts;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .2rem;
+    margin: .7rem 0 .4rem;
+    border-block: 1px solid var(--neutral-200);
+  }
+  .contact-link { width: 100%; min-height: 2.75rem; justify-content: center; gap: .3rem; font-size: .83rem; }
+  .profile-bio { grid-area: bio; font-size: .95rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .profile-bio p + p { margin-top: .65rem; }
+  .profile-bio a { text-decoration: underline; text-underline-offset: .2em; }
+  .section-menu {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 .5rem;
+    padding: .4rem 0;
+    margin-bottom: 1.65rem;
+  }
+  .section-menu a { display: grid; align-content: center; min-height: 2.65rem; text-align: center; font-size: .83rem; }
+  .academic-section > h2 { font-size: 1.8rem; margin-bottom: .85rem; }
+  .academic-section + .academic-section { margin-top: 2rem; }
+  .news-list { gap: .9rem; }
+  .news-list li { grid-template-columns: 4rem minmax(0, 1fr); gap: .45rem; }
+  .publication:has(.publication-figure), .funded-project { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .publication-figure { aspect-ratio: 2.1; }
+  .publication h3 { line-height: 1.4; text-wrap: pretty; }
+  .paper-resources { gap: .2rem 1.25rem; }
+  .paper-resources a { display: inline-flex; align-items: center; min-height: 2.5rem; }
   .award-year { grid-template-columns: 3.15rem minmax(0, 1fr); gap: .5rem; }
   .school li { display: grid; justify-content: start; }
 }

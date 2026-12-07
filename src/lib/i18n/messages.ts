@@ -54,6 +54,7 @@ export interface LocaleMessages {
   footer: {
     lastUpdated: string;
     scanToVisit: string;
+    viewQrCode: string;
     downloadQrCode: string;
   };
 }
@@ -114,6 +115,7 @@ const en: LocaleMessages = {
   footer: {
     lastUpdated: 'Last updated',
     scanToVisit: 'Scan to visit the website',
+    viewQrCode: 'View full-size QR code',
     downloadQrCode: 'Download QR code',
   },
 };
@@ -174,6 +176,7 @@ const zh: LocaleMessages = {
   footer: {
     lastUpdated: '最近更新',
     scanToVisit: '扫一扫访问主页',
+    viewQrCode: '查看二维码原图',
     downloadQrCode: '下载二维码',
   },
 };

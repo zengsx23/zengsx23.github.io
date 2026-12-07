@@ -196,7 +196,7 @@ export default function SiteRootLayout({
             <main className="min-h-screen">
               {children}
             </main>
-            <Footer lastUpdated={config.site.last_updated} locale={locale} />
+            <Footer lastUpdated={config.site.last_updated} locale={locale} siteUrl={SITE_URL} />
           </LocaleProvider>
         </ThemeProvider>
       </body>

@@ -83,9 +83,11 @@ export default function Profile({ author, social, locale, controls, children }: 
       </div>
 
       <div className="profile-main">
-        <h1>{author.name} {author.name_zh && <span lang="zh-CN">{author.name_zh}</span>}</h1>
-        <p className="profile-affiliation">{author.title} · {author.institution}</p>
-        {author.degree && <p className="profile-degree">{author.degree}</p>}
+        <div className="profile-identity">
+          <h1>{author.name} {author.name_zh && <span lang="zh-CN">{author.name_zh}</span>}</h1>
+          <p className="profile-affiliation">{author.title} · {author.institution}</p>
+          {author.degree && <p className="profile-degree">{author.degree}</p>}
+        </div>
         <div className="profile-links" aria-label={messages.profile.linksLabel}>
           {profileLinks.map((profileLink) => {
             const Icon = profileLink.icon;
