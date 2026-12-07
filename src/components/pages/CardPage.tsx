@@ -14,14 +14,29 @@ function groupEntries(items: CardItem[], key: 'date' | 'title') {
   return groups;
 }
 
+function PublicationFigure({ item, locale }: { item: CardItem; locale: string }) {
+  if (!item.image) return null;
+
+  const image = <Image src={item.image} alt={item.image_alt || item.title} width={560} height={315} />;
+  if (!item.link) return <div className="publication-figure">{image}</div>;
+
+  return (
+    <a
+      className="publication-figure"
+      href={item.link}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={locale === 'zh' ? `查看《${item.title}》的项目主页` : `Project page for ${item.title}`}
+    >
+      {image}
+    </a>
+  );
+}
+
 function Publications({ items, locale }: { items: CardItem[]; locale: string }) {
   return items.map((item) => (
     <article className="publication" key={item.title}>
-      {item.image && (
-        <div className="publication-figure">
-          <Image src={item.image} alt={item.image_alt || item.title} width={560} height={315} />
-        </div>
-      )}
+      <PublicationFigure item={item} locale={locale} />
       <div>
         <h3>{item.link ? <a href={item.link} target="_blank" rel="noreferrer">{item.title}</a> : item.title}</h3>
         <p className="paper-authors">{item.authors?.map((author, index) => (
