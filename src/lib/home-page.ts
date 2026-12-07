@@ -1,6 +1,7 @@
 import type { NewsItem } from '@/components/home/News';
 import type { HomePageLocaleData } from '@/components/home/HomePageClient';
-import { getConfig } from '@/lib/config';
+import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import { getConfig, getDeploymentVersion } from '@/lib/config';
 import { getMarkdownContent, getPageConfig, getTomlContent } from '@/lib/content';
 import type { BasePageConfig, CardPageConfig, TextPageConfig } from '@/types/page';
 
@@ -84,7 +85,8 @@ export function loadHomePageData(locale: string): HomePageLocaleData {
   return {
     author: config.author,
     social: config.social,
-    features: config.features,
+    i18n: getRuntimeI18nConfig(config.i18n),
+    deploymentVersion: getDeploymentVersion(),
     pagesToShow,
   };
 }

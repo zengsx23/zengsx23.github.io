@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Footer from '@/components/layout/Footer';
-import Navigation from '@/components/layout/Navigation';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { getConfig } from '@/lib/config';
@@ -10,10 +9,6 @@ import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 const SITE_URL = 'https://zengsx23.github.io';
 
 export type SiteLocale = 'zh' | 'en';
-
-export function getDeploymentVersion(): string {
-  return process.env.GITHUB_SHA?.slice(0, 12) || 'local';
-}
 
 export function buildChunkRecoveryScript(deploymentVersion: string): string {
   return `
@@ -130,12 +125,10 @@ export function buildLocalizedMetadata(locale: SiteLocale): Metadata {
 export default function SiteRootLayout({
   children,
   locale,
-  deploymentVersion,
   recoveryScript,
 }: {
   children: ReactNode;
   locale: SiteLocale;
-  deploymentVersion: string;
   recoveryScript: ReactNode;
 }) {
   const config = getConfig(locale);
@@ -200,15 +193,7 @@ export default function SiteRootLayout({
         />
         <ThemeProvider>
           <LocaleProvider config={routeI18n}>
-            <Navigation
-              items={config.navigation}
-              siteTitle={config.site.title}
-              enableOnePageMode={config.features.enable_one_page_mode}
-              i18n={routeI18n}
-              locale={locale}
-              deploymentVersion={deploymentVersion}
-            />
-            <main className="min-h-screen pt-16 lg:pt-20">
+            <main className="min-h-screen">
               {children}
             </main>
             <Footer lastUpdated={config.site.last_updated} locale={locale} />

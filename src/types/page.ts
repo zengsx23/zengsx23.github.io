@@ -21,6 +21,8 @@ export interface CardItem {
     content?: string;
     tags?: string[];
     link?: string;
+    arxiv?: string;
+    code?: string;
     image?: string;
     image_alt?: string;
 }

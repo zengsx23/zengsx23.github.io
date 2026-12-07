@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/outline';
 import { Check, Copy, Github } from 'lucide-react';
-import type { ComponentType, SVGProps } from 'react';
+import type { ComponentType, ReactNode, SVGProps } from 'react';
 import type { SiteConfig } from '@/lib/config';
 import { getMessages } from '@/lib/i18n/messages';
 
@@ -33,9 +32,11 @@ interface ProfileProps {
   author: SiteConfig['author'];
   social: SiteConfig['social'];
   locale: string;
+  controls: ReactNode;
+  children: ReactNode;
 }
 
-export default function Profile({ author, social, locale }: ProfileProps) {
+export default function Profile({ author, social, locale, controls, children }: ProfileProps) {
   const [copied, setCopied] = useState<string | null>(null);
   const messages = getMessages(locale);
 
@@ -74,93 +75,72 @@ export default function Profile({ author, social, locale }: ProfileProps) {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55 }}
-      className="flex flex-col items-center text-center lg:sticky lg:top-28"
-    >
-      <div className="mb-8 h-64 w-64 overflow-hidden rounded-2xl shadow-sm ring-1 ring-neutral-200 dark:ring-neutral-800">
-        <Image
-          src={author.avatar}
-          alt={locale === 'zh' ? `${author.name}头像` : `Portrait of ${author.name}${author.name_zh ? ` (${author.name_zh})` : ''}`}
-          width={256}
-          height={256}
-          className="h-full w-full object-cover"
-          priority
-        />
+    <header className="profile-header" id="about">
+      <div className="profile-aside">
+        <Image src={author.avatar} alt={locale === 'zh' ? `${author.name}头像` : `Portrait of ${author.name}`}
+          width={216} height={216} priority className="profile-portrait" />
+        <div className="profile-controls">{controls}</div>
       </div>
 
-      <div>
-        <h1 className="text-3xl font-bold leading-none tracking-[-0.02em] text-primary font-serif">
-          {author.name}
-        </h1>
-        {author.name_zh && (
-          <p className="mt-2 text-xl font-medium tracking-[0.08em] text-accent font-serif">
-            {author.name_zh}
-          </p>
-        )}
-        <div className="mt-6 space-y-1.5 text-[0.98rem] leading-relaxed text-neutral-600 dark:text-neutral-400">
-          <p>{author.title}</p>
-          {author.degree && <p>{author.degree}</p>}
-        </div>
-        <p className="mt-4 text-[0.98rem] font-semibold text-accent">
-          {author.institution}
-        </p>
-      </div>
+      <div className="profile-main">
+        <h1>{author.name} {author.name_zh && <span lang="zh-CN">{author.name_zh}</span>}</h1>
+        <p className="profile-affiliation">{author.title} · {author.institution}</p>
+        {author.degree && <p className="profile-degree">{author.degree}</p>}
+        <div className="profile-links" aria-label={messages.profile.linksLabel}>
+          {profileLinks.map((profileLink) => {
+            const Icon = profileLink.icon;
+            const isCopied = copied === profileLink.name;
 
-      <div className="mt-7 flex justify-center gap-3" aria-label={messages.profile.linksLabel}>
-        {profileLinks.map((profileLink) => {
-          const Icon = profileLink.icon;
-          const isCopied = copied === profileLink.name;
-          const triggerClassName = "flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-background text-neutral-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:border-neutral-700 dark:text-neutral-400";
-
-          return (
-            <div key={profileLink.name} className="group relative">
-              {profileLink.copiesOnClick ? (
-                <button
-                  type="button"
-                  onClick={() => copyValue(profileLink)}
-                  aria-label={`${messages.profile.copy} ${profileLink.name}: ${profileLink.value}`}
-                  className={triggerClassName}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </button>
-              ) : (
-                <a
-                  href={profileLink.href}
-                  target={profileLink.external ? '_blank' : undefined}
-                  rel={profileLink.external ? 'noopener noreferrer' : undefined}
-                  aria-label={`${profileLink.name}: ${profileLink.value}`}
-                  className={triggerClassName}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </a>
-              )}
-
-              <div className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-3 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 translate-y-1 rounded-lg bg-neutral-900 px-3 py-2 text-left text-xs text-white opacity-0 shadow-xl transition-all group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                <p className="mb-1 font-semibold">{profileLink.name}</p>
-                <div className="flex items-center gap-2">
-                  <span className="max-w-64 break-all text-neutral-300">{profileLink.value}</span>
+            return (
+              <div key={profileLink.name} className="group sm:relative">
+                {profileLink.copiesOnClick ? (
                   <button
                     type="button"
                     onClick={() => copyValue(profileLink)}
-                    className="pointer-events-auto inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 font-medium transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    aria-label={`${messages.profile.copy} ${profileLink.name}`}
+                    aria-label={`${messages.profile.copy} ${profileLink.name}: ${profileLink.value}`}
+                    className="contact-link"
                   >
-                    {isCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                    {isCopied ? messages.profile.copied : messages.profile.copy}
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    {profileLink.name}
                   </button>
+                ) : (
+                  <a
+                    href={profileLink.href}
+                    target={profileLink.external ? '_blank' : undefined}
+                    rel={profileLink.external ? 'noopener noreferrer' : undefined}
+                    aria-label={`${profileLink.name}: ${profileLink.value}`}
+                    className="contact-link"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    {profileLink.name}
+                  </a>
+                )}
+
+                <div className="hidden group-hover:block group-focus-within:block absolute bottom-full left-0 z-30 w-max max-w-[calc(100vw-2rem)] translate-y-1 rounded-lg bg-slate-900 px-3 py-2 text-left text-xs text-white opacity-0 shadow-xl transition-all group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <p className="mb-1 font-semibold">{profileLink.name}</p>
+                  <div className="flex items-center gap-2">
+                    <span className="max-w-64 break-all text-slate-200">{profileLink.value}</span>
+                    <button
+                      type="button"
+                      onClick={() => copyValue(profileLink)}
+                      className="pointer-events-auto inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 font-medium transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      aria-label={`${messages.profile.copy} ${profileLink.name}`}
+                    >
+                      {isCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                      {isCopied ? messages.profile.copied : messages.profile.copy}
+                    </button>
+                  </div>
+                  <span className="absolute left-4 top-full -translate-x-1/2 border-4 border-transparent border-t-neutral-900" />
                 </div>
-                <span className="absolute left-1/2 top-full -translate-x-1/2 border-4 border-transparent border-t-neutral-900" />
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+        <span className="sr-only" aria-live="polite">
+          {copied ? `${copied} ${messages.profile.copied}` : ''}
+        </span>
+        {children}
       </div>
-      <span className="sr-only" aria-live="polite">
-        {copied ? `${copied} ${messages.profile.copied}` : ''}
-      </span>
-    </motion.div>
+    </header>
   );
 }

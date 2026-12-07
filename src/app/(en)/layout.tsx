@@ -3,8 +3,8 @@ import Script from 'next/script';
 import SiteRootLayout, {
   buildChunkRecoveryScript,
   buildLocalizedMetadata,
-  getDeploymentVersion,
 } from '@/components/layout/SiteRootLayout';
+import { getDeploymentVersion } from '@/lib/config';
 import '../globals.css';
 
 export const metadata = buildLocalizedMetadata('en');
@@ -15,7 +15,6 @@ export default function EnglishRootLayout({ children }: { children: ReactNode })
   return (
     <SiteRootLayout
       locale="en"
-      deploymentVersion={deploymentVersion}
       recoveryScript={(
         <Script
           id="chunk-load-recovery"

@@ -1,5 +1,9 @@
 'use client';
 
+import Navigation from '@/components/layout/Navigation';
+import LanguageToggle from '@/components/ui/LanguageToggle';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import type { I18nRuntimeConfig } from '@/types/i18n';
 import About from '@/components/home/About';
 import News, { type NewsItem } from '@/components/home/News';
 import Profile from '@/components/home/Profile';
@@ -24,7 +28,8 @@ type PageData =
 export interface HomePageLocaleData {
   author: SiteConfig['author'];
   social: SiteConfig['social'];
-  features: SiteConfig['features'];
+  i18n: I18nRuntimeConfig;
+  deploymentVersion: string;
   pagesToShow: PageData[];
 }
 
@@ -34,27 +39,40 @@ interface HomePageClientProps {
 }
 
 export default function HomePageClient({ data, locale }: HomePageClientProps) {
+  const sections = data.pagesToShow.flatMap((page): (SectionConfig | Exclude<PageData, { type: 'about' }>)[] =>
+    page.type === 'about' ? page.sections : [page]
+  );
+  const links = sections.map((section) => ({
+    id: section.id,
+    title: 'config' in section ? section.config.title : section.title || section.id,
+  }));
+  const bio = sections.find((section): section is SectionConfig => section.id === 'about' && section.type === 'markdown');
+
   return (
-    <div className="mx-auto min-h-screen max-w-[1440px] bg-background px-5 py-12 sm:px-8 lg:px-8 lg:py-14">
-      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
-        <aside>
-          <Profile author={data.author} social={data.social} locale={locale} />
-        </aside>
-
-        <div className="min-w-0 space-y-14 pb-20 sm:pb-28 lg:pb-36">
-          {data.pagesToShow.map((page) => (
-            <section key={page.id} id={page.id} className="scroll-mt-28 space-y-8">
-              {page.type === 'about' && page.sections.map((section) => {
-                if (section.type === 'markdown') {
-                  return <About key={section.id} content={section.content || ''} title={section.title} />;
-                }
-
-                return <News key={section.id} items={section.items || []} title={section.title} />;
-              })}
-              {page.type === 'text' && (
-                <TextPage config={page.config} content={page.content} embedded />
+    <div className="academic-home">
+      <Profile author={data.author} social={data.social} locale={locale} controls={
+        <>
+          <LanguageToggle i18n={data.i18n} currentLocale={locale} deploymentVersion={data.deploymentVersion} />
+          <ThemeToggle />
+        </>
+      }>
+        {bio && <About content={bio.content || ''} title={bio.title} />}
+      </Profile>
+      <div className="academic-body">
+        <Navigation links={links} label={locale === 'zh' ? '本页目录' : 'On this page'} />
+        <div className="academic-sections">
+          {sections.filter((section) => section !== bio).map((section) => (
+            <section key={section.id} id={section.id} className="academic-section">
+              {section.type === 'text' ? (
+                <TextPage config={section.config} content={section.content} embedded />
+              ) : (
+                <>
+                  <h2>{section.type === 'card' ? section.config.title : section.title}</h2>
+                  {section.type === 'card' && <CardPage config={section.config} section={section.id} locale={locale} />}
+                  {section.type === 'list' && <News items={section.items || []} />}
+                  {section.type === 'markdown' && <About content={section.content || ''} />}
+                </>
               )}
-              {page.type === 'card' && <CardPage config={page.config} embedded locale={locale} />}
             </section>
           ))}
         </div>

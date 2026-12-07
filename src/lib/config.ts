@@ -124,3 +124,7 @@ export function getConfig(locale?: string): SiteConfig {
     throw new Error('Failed to load configuration');
   }
 }
+
+export function getDeploymentVersion(): string {
+  return process.env.GITHUB_SHA?.slice(0, 12) || 'local';
+}

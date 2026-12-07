@@ -12,6 +12,8 @@ author_note = "* Equal contribution · † Corresponding author"
 content = "CaveBench tests whether vision-language models can infer which external controls produced the changes observed inside a physical apparatus. It contains 10,200 simulated episodes across 20 apparatuses in five physical domains. For each sequence of one to six events, a model must identify every control applied at each event. Across 27 model configurations, the strongest closed-source and open-weight models recover the full six-event sequence in 68.0% and 12.5% of cases, respectively."
 tags = ["Physical reasoning", "Abductive reasoning", "Vision-language models"]
 link = "https://pier-lab.github.io/CaveBench/"
+arxiv = "https://arxiv.org/abs/2611.32251"
+code = "https://github.com/PIER-Lab/CaveBench"
 
 [[items]]
 title = "Asking the World: Generalist Physical Reasoning through Agentic World Modeling and Probing"
@@ -24,6 +26,8 @@ author_note = "* Equal contribution · † Corresponding authors"
 content = "Physical reasoning from video requires inferring latent physical properties and dynamics beyond direct observation. We introduce Asking the World (ATW), a generalist agent that constructs and interrogates task-relevant executable worlds through two adaptive stages: World Modeling calibrates a world from video, while World Probing queries, simulates, and intervenes on it to obtain question-relevant evidence. ATW determines how to model and probe according to the scene and question. We develop PolyWorld Engine, a lightweight and highly programmable Warp-based multiphysics simulator supporting rigid bodies, soft bodies, cloth, ropes, fluids, and their coupled interactions. CEM-based system identification recovers task-relevant dynamics. Using Gemini-3-Flash as its base VLM, ATW achieves 80.82% accuracy on CLEVRER, 70.56% on ContPhy, and 71.67% across three real-world scenarios, exceeding GPT-5.5 by 13.58, 3.53, and 28.33 percentage points, respectively."
 tags = ["Physical reasoning", "Agentic world modeling", "Multiphysics simulation"]
 link = "https://asking-the-world.github.io/"
+arxiv = "https://arxiv.org/abs/2609.39135"
+code = "https://github.com/PIER-Lab/Asking-the-World"
 
 [[items]]
 title = "PhysMind: From Video to Executable Worlds for Training-Free Physical Reasoning"
@@ -36,3 +40,5 @@ author_note = "* Equal contribution · † Corresponding author"
 content = "Reliable physical reasoning from video requires understanding how objects move, interact, and respond to interventions. Existing vision-language models (VLMs) often struggle to interpret these dynamics and reason reliably about future and counterfactual outcomes. We introduce PhysMind, a training-free agentic framework that constructs one reusable, question-agnostic executable world per video. PhysMind recovers a temporally consistent dynamic scene through object segmentation, mesh reconstruction, and 6D pose tracking, then fits analytic continuous-time dynamics and latent physical parameters without unrolling a time-stepped simulator. Given a question, it inspects, continues, or edits the world and answers from the resulting trajectories and interactions. Relative to direct chain-of-thought (CoT) reasoning with the same VLM, PhysMind improves accuracy by 38.23 points on CLEVRER and 8.08 points on Physion++. On counterfactual questions, it exceeds the strongest evaluated VLM baseline, GPT-5.5, by 19.25 points."
 tags = ["Physical reasoning", "Training-free", "Executable worlds"]
 link = "https://physmind.github.io/"
+arxiv = "https://arxiv.org/abs/2608.04575"
+code = "https://github.com/PIER-Lab/PhysMind"
