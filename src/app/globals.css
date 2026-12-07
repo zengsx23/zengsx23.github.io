@@ -362,15 +362,15 @@ a.publication-figure:hover { border-color: var(--accent); }
 @media (max-width: 600px) {
   .academic-home { padding: 1.4rem clamp(1rem, 5vw, 1.65rem) 2.75rem; }
   .profile-header {
-    grid-template-columns: minmax(0, 1fr) 6.25rem;
-    grid-template-areas: "identity portrait" "identity controls" "contacts contacts" "bio bio";
-    gap: .55rem 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "portrait" "identity" "controls" "contacts" "bio";
+    row-gap: .75rem;
     padding-bottom: 1.25rem;
   }
   .profile-aside, .profile-main { display: contents; }
-  .profile-identity { grid-area: identity; align-self: center; }
-  .profile-portrait { grid-area: portrait; justify-self: end; width: 5.75rem; border-radius: .5rem; }
-  .profile-controls { grid-area: controls; justify-content: end; gap: .25rem; margin: 0; }
+  .profile-identity { grid-area: identity; text-align: center; }
+  .profile-portrait { grid-area: portrait; justify-self: center; width: clamp(9rem, 42vw, 12rem); }
+  .profile-controls { grid-area: controls; justify-content: center; gap: .5rem; margin: 0; }
   .profile-controls > a { padding-inline: .45rem; white-space: nowrap; flex-shrink: 0; }
   .profile-main h1 { font-size: clamp(2rem, 8.7vw, 2.7rem); line-height: 1; }
   .profile-main h1 span { display: block; margin-top: .4rem; font-size: .95rem; }
@@ -381,7 +381,7 @@ a.publication-figure:hover { border-color: var(--accent); }
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: .2rem;
-    margin: .7rem 0 .4rem;
+    margin: .15rem 0 .25rem;
     border-block: 1px solid var(--neutral-200);
   }
   .contact-link { width: 100%; min-height: 2.75rem; justify-content: center; gap: .3rem; font-size: .83rem; }
