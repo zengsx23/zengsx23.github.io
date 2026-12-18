@@ -399,7 +399,7 @@ a.publication-figure:hover { border-color: var(--accent); }
   .academic-section > h2 { font-size: 1.8rem; margin-bottom: .85rem; }
   .academic-section + .academic-section { margin-top: 2rem; }
   .news-list { gap: .9rem; }
-  .news-list li { grid-template-columns: 4rem minmax(0, 1fr); gap: .45rem; }
+  .news-list li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .45rem; }
   .publication:has(.publication-figure), .funded-project { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .publication-figure { aspect-ratio: 2.1; }
   .publication h3 { line-height: 1.4; text-wrap: pretty; }
